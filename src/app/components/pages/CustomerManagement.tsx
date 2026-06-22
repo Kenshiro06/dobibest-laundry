@@ -1,32 +1,32 @@
 import { useState } from "react";
 import { motion } from "motion/react";
 import { StaffLayout } from "../StaffLayout";
-import { Search, Eye, Star, Package, TrendingUp } from "lucide-react";
+import { Search, Eye } from "lucide-react";
 
 const customers = [
-  { id: "CU-001", name: "Ahmad Faizal", email: "ahmad@email.com", phone: "012-987 6543", totalOrders: 42, totalSpent: 133, loyaltyPts: 120, tier: "Emas", joinDate: "Mac 2022", lastOrder: "10 Jun 2024" },
-  { id: "CU-002", name: "Nurul Ain", email: "nurul@email.com", phone: "012-345 6789", totalOrders: 28, totalSpent: 98, loyaltyPts: 85, tier: "Perak", joinDate: "Jan 2023", lastOrder: "10 Jun 2024" },
-  { id: "CU-003", name: "Sarah Lim", email: "sarah@email.com", phone: "016-123 4567", totalOrders: 35, totalSpent: 120, loyaltyPts: 110, tier: "Emas", joinDate: "Jun 2022", lastOrder: "9 Jun 2024" },
-  { id: "CU-004", name: "Kumar Selvam", email: "kumar@email.com", phone: "017-890 1234", totalOrders: 15, totalSpent: 54, loyaltyPts: 42, tier: "Biasa", joinDate: "Nov 2023", lastOrder: "8 Jun 2024" },
-  { id: "CU-005", name: "Rohani Mat", email: "rohani@email.com", phone: "013-456 7890", totalOrders: 22, totalSpent: 78, loyaltyPts: 68, tier: "Perak", joinDate: "Sep 2022", lastOrder: "9 Jun 2024" },
-  { id: "CU-006", name: "Hafiz Rahman", email: "hafiz@email.com", phone: "011-234 5678", totalOrders: 8, totalSpent: 32, loyaltyPts: 20, tier: "Biasa", joinDate: "Feb 2024", lastOrder: "10 Jun 2024" },
+  { id: "CU-001", name: "Ahmad Faizal", email: "ahmad@email.com", phone: "012-987 6543", totalOrders: 42, totalSpent: 133, loyaltyPts: 120, tier: "Gold", joinDate: "Mar 2022", lastOrder: "10 Jun 2024" },
+  { id: "CU-002", name: "Nurul Ain", email: "nurul@email.com", phone: "012-345 6789", totalOrders: 28, totalSpent: 98, loyaltyPts: 85, tier: "Silver", joinDate: "Jan 2023", lastOrder: "10 Jun 2024" },
+  { id: "CU-003", name: "Sarah Lim", email: "sarah@email.com", phone: "016-123 4567", totalOrders: 35, totalSpent: 120, loyaltyPts: 110, tier: "Gold", joinDate: "Jun 2022", lastOrder: "9 Jun 2024" },
+  { id: "CU-004", name: "Kumar Selvam", email: "kumar@email.com", phone: "017-890 1234", totalOrders: 15, totalSpent: 54, loyaltyPts: 42, tier: "Regular", joinDate: "Nov 2023", lastOrder: "8 Jun 2024" },
+  { id: "CU-005", name: "Rohani Mat", email: "rohani@email.com", phone: "013-456 7890", totalOrders: 22, totalSpent: 78, loyaltyPts: 68, tier: "Silver", joinDate: "Sep 2022", lastOrder: "9 Jun 2024" },
+  { id: "CU-006", name: "Hafiz Rahman", email: "hafiz@email.com", phone: "011-234 5678", totalOrders: 8, totalSpent: 32, loyaltyPts: 20, tier: "Regular", joinDate: "Feb 2024", lastOrder: "10 Jun 2024" },
   { id: "CU-007", name: "Melissa Ong", email: "melissa@email.com", phone: "014-567 8901", totalOrders: 67, totalSpent: 245, loyaltyPts: 280, tier: "Platinum", joinDate: "Jan 2021", lastOrder: "8 Jun 2024" },
 ];
 
 const tierStyle: Record<string, { bg: string; color: string }> = {
   "Platinum": { bg: "#F5F0FF", color: "#7B4DC9" },
-  "Emas": { bg: "#FFFBEA", color: "#B8860B" },
-  "Perak": { bg: "#F0F4FF", color: "#4B73C9" },
-  "Biasa": { bg: "#F0F0F0", color: "#666" },
+  "Gold":     { bg: "#FFFBEA", color: "#B8860B" },
+  "Silver":   { bg: "#F0F4FF", color: "#4B73C9" },
+  "Regular":  { bg: "#F0F0F0", color: "#666" },
 };
 
 export function CustomerManagement() {
   const [search, setSearch] = useState("");
-  const [filterTier, setFilterTier] = useState("Semua");
+  const [filterTier, setFilterTier] = useState("All");
   const [selected, setSelected] = useState<typeof customers[0] | null>(null);
 
   const filtered = customers.filter(c =>
-    (filterTier === "Semua" || c.tier === filterTier) &&
+    (filterTier === "All" || c.tier === filterTier) &&
     (c.name.toLowerCase().includes(search.toLowerCase()) || c.email.toLowerCase().includes(search.toLowerCase()))
   );
 
@@ -57,7 +57,7 @@ export function CustomerManagement() {
               style={{ background: "transparent", border: "none", outline: "none", fontSize: "14px", flex: 1 }} />
           </div>
           <div className="flex gap-2">
-            {["Semua", "Platinum", "Emas", "Perak", "Biasa"].map(t => (
+            {["All", "Platinum", "Gold", "Silver", "Regular"].map(t => (
               <button key={t} onClick={() => setFilterTier(t)}
                 className="px-4 py-2 rounded-xl font-medium text-sm whitespace-nowrap transition-all"
                 style={{ background: filterTier === t ? "#1B1B1B" : "white", color: filterTier === t ? "white" : "#6B7B73", border: "1px solid rgba(0,0,0,0.1)" }}>
